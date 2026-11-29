@@ -3,7 +3,6 @@
 namespace Heyday\DataObjectPreview;
 
 
-use SilverStripe\Control\Director;
 
 
 /**
@@ -18,25 +17,9 @@ class DataObjectPreviewer
     public function preview(DataObjectPreviewInterface $record)
     {
         $content = $record->getPreviewHtml();
-        $contentMd5 = md5($content);
-
-        $htmlFilepath = sprintf(
-            '%s/%s.html',
-            DATAOBJECTPREVIEW_CACHE_PATH,
-            $contentMd5
-        );
-
-        if (! file_exists(DATAOBJECTPREVIEW_CACHE_PATH)) {
-            mkdir(DATAOBJECTPREVIEW_CACHE_PATH);
-        }
-
-        if (! file_exists($htmlFilepath)) {
-            file_put_contents($htmlFilepath, $content);
-        }
-
         return sprintf(
-            '<div class="dataobjectpreview" data-src="%s"></div>',
-            str_replace(Director::baseFolder() . '/', '', $htmlFilepath)
+            '<div class="dataobjectpreview" data-srcdoc="%s"></div>',
+            htmlspecialchars((string) $content, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
         );
     }
 }

@@ -40,7 +40,7 @@
 						$iframeWindow.resize();
 					}
 				});
-				$iframe.attr('src', this.data('src'));
+				$iframe.attr('srcdoc', this.attr('data-srcdoc'));
 				this.append($iframe);
 			}
 		});
