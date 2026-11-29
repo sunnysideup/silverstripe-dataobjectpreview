@@ -50,7 +50,7 @@ class DataObjectPreviewField extends DatalessField
      */
     public function Field($properties = [])
     {
-        Requirements::javascript(DATAOBJECTPREVIEW_DIR . '/js/DataObjectPreviewer.js');
+        Requirements::javascript('sunnysideup/dataobjectpreview:client/js/DataObjectPreviewer.js');
         return $this->previewer->preview($this->record);
     }
 }

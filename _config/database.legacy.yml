@@ -1,4 +1,5 @@
-SilverStripe\ORM\DatabaseAdmin:
+
+SilverStripe\Dev\Command\DbBuild:
   classname_value_remapping:
     Heyday\DataObjectPreview\DataObjectPreviewInterface: Heyday\DataObjectPreview\DataObjectPreviewInterface
     Heyday\DataObjectPreview\DataObjectPreviewer: Heyday\DataObjectPreview\DataObjectPreviewer
