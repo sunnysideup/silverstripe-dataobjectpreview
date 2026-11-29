@@ -102,8 +102,8 @@ class GridFieldDataObjectPreview implements GridField_ColumnProvider, GridField_
      */
     public function getHTMLFragments($gridField)
     {
-        Requirements::javascript(DATAOBJECTPREVIEW_DIR . '/js/DataObjectPreviewer.js');
-        Requirements::css(DATAOBJECTPREVIEW_DIR . '/css/DataObjectPreviewer.css');
+        Requirements::javascript('sunnysideup/dataobjectpreview:client/js/DataObjectPreviewer.js');
+        Requirements::css('sunnysideup/dataobjectpreview:client/css/DataObjectPreviewer.css');
     }
 
     /**
